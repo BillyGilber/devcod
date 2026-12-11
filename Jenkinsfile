@@ -1,15 +1,4 @@
-pipeline {
-  agent any
 
-  stages {
-    stage('Test') {
-      steps {
-        sh 'node --version'
-        sh 'npm test'
-      }
-    }
-  }
-}
 pipeline {
     agent any
 
@@ -18,11 +7,21 @@ pipeline {
     }
 
     stages {
-        stage('Test') {
+        stage('Check Node.js') {
             steps {
                 sh 'node --version'
                 sh 'npm --version'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
                 sh 'npm install'
+            }
+        }
+
+        stage('Test') {
+            steps {
                 sh 'npm test'
             }
         }
